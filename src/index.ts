@@ -75,7 +75,8 @@ app.get("/quotes/:number", async (c) => {
   const short = c.req.query("short") === "true";
   const filterKey = getFilterKey(show, short);
 
-  // O(limit) random quotes using pre-computed ID array
+  // Draw distinct random positions in the pre-computed ID array. DISTINCT returns rows in a
+  // predictable order, so they must be shuffled before LIMIT or some quotes are favoured.
   const result = await db.query.quotes.findMany({
     columns: { show: true, character: true, text: true },
     where: {
@@ -83,10 +84,17 @@ app.get("/quotes/:number", async (c) => {
         inArray(
           quotes.id,
           sql`(
-            SELECT DISTINCT ${quoteFilters.quoteIds}[floor(random() * ${quoteFilters.count} + 1)::int]
-            FROM ${quoteFilters}, generate_series(1, ${limit * 2})
+            SELECT ${quoteFilters.quoteIds}[picked.i]
+            FROM ${quoteFilters}
+            CROSS JOIN LATERAL (
+              SELECT i FROM (
+                SELECT DISTINCT floor(random() * ${quoteFilters.count} + 1)::int AS i
+                FROM generate_series(1, 100)
+              ) AS drawn
+              ORDER BY random()
+              LIMIT ${limit}
+            ) AS picked
             WHERE ${eq(quoteFilters.key, filterKey)}
-            LIMIT ${limit}
           )`,
         ),
     },
