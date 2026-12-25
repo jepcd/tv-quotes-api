@@ -1,24 +1,68 @@
 {
-  "version": "8",
+  "type": "base",
+  "version": "10",
   "dialect": "postgres",
   "id": "297020bd-0d4a-440f-8818-7800b6c9bffc",
   "prevIds": [
     "00000000-0000-0000-0000-000000000000"
   ],
+  "footprints": [
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "public",
+        "quote_filters"
+      ],
+      "writes": [
+        "s|tbl|public.quote_filters",
+        "n|tbl|public.quote_filters",
+        "e|tbl|public.quote_filters",
+        "n|rel|public.quote_filters",
+        "n|type|public.quote_filters",
+        "n|rel|public.quote_filters_pkey"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "public",
+        "quotes"
+      ],
+      "writes": [
+        "s|tbl|public.quotes",
+        "n|tbl|public.quotes",
+        "e|tbl|public.quotes",
+        "n|rel|public.quotes",
+        "n|type|public.quotes",
+        "n|rel|public.quotes_pkey"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    }
+  ],
   "ddl": [
     {
-      "isRlsEnabled": false,
+      "schema": "public",
       "name": "quote_filters",
-      "entityType": "tables",
-      "schema": "public"
-    },
-    {
       "isRlsEnabled": false,
-      "name": "quotes",
-      "entityType": "tables",
-      "schema": "public"
+      "entityType": "tables"
     },
     {
+      "schema": "public",
+      "name": "quotes",
+      "isRlsEnabled": false,
+      "entityType": "tables"
+    },
+    {
+      "schema": "public",
+      "table": "quote_filters",
+      "name": "key",
       "type": "text",
       "typeSchema": null,
       "notNull": true,
@@ -26,12 +70,12 @@
       "default": null,
       "generated": null,
       "identity": null,
-      "name": "key",
-      "entityType": "columns",
-      "schema": "public",
-      "table": "quote_filters"
+      "entityType": "columns"
     },
     {
+      "schema": "public",
+      "table": "quote_filters",
+      "name": "quote_ids",
       "type": "integer",
       "typeSchema": null,
       "notNull": true,
@@ -39,12 +83,12 @@
       "default": null,
       "generated": null,
       "identity": null,
-      "name": "quote_ids",
-      "entityType": "columns",
-      "schema": "public",
-      "table": "quote_filters"
+      "entityType": "columns"
     },
     {
+      "schema": "public",
+      "table": "quote_filters",
+      "name": "count",
       "type": "integer",
       "typeSchema": null,
       "notNull": true,
@@ -52,12 +96,12 @@
       "default": null,
       "generated": null,
       "identity": null,
-      "name": "count",
-      "entityType": "columns",
-      "schema": "public",
-      "table": "quote_filters"
+      "entityType": "columns"
     },
     {
+      "schema": "public",
+      "table": "quotes",
+      "name": "id",
       "type": "integer",
       "typeSchema": null,
       "notNull": true,
@@ -74,25 +118,12 @@
         "cache": 1,
         "cycle": false
       },
-      "name": "id",
-      "entityType": "columns",
-      "schema": "public",
-      "table": "quotes"
+      "entityType": "columns"
     },
     {
-      "type": "text",
-      "typeSchema": null,
-      "notNull": true,
-      "dimensions": 0,
-      "default": null,
-      "generated": null,
-      "identity": null,
+      "schema": "public",
+      "table": "quotes",
       "name": "show",
-      "entityType": "columns",
-      "schema": "public",
-      "table": "quotes"
-    },
-    {
       "type": "text",
       "typeSchema": null,
       "notNull": true,
@@ -100,12 +131,12 @@
       "default": null,
       "generated": null,
       "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "quotes",
       "name": "character",
-      "entityType": "columns",
-      "schema": "public",
-      "table": "quotes"
-    },
-    {
       "type": "text",
       "typeSchema": null,
       "notNull": true,
@@ -113,31 +144,40 @@
       "default": null,
       "generated": null,
       "identity": null,
-      "name": "text",
-      "entityType": "columns",
-      "schema": "public",
-      "table": "quotes"
+      "entityType": "columns"
     },
     {
+      "schema": "public",
+      "table": "quotes",
+      "name": "text",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "quote_filters",
+      "name": "quote_filters_pkey",
       "columns": [
         "key"
       ],
       "nameExplicit": false,
-      "name": "quote_filters_pkey",
-      "schema": "public",
-      "table": "quote_filters",
       "entityType": "pks"
     },
     {
+      "schema": "public",
+      "table": "quotes",
+      "name": "quotes_pkey",
       "columns": [
         "id"
       ],
       "nameExplicit": false,
-      "name": "quotes_pkey",
-      "schema": "public",
-      "table": "quotes",
       "entityType": "pks"
     }
-  ],
-  "renames": []
+  ]
 }
